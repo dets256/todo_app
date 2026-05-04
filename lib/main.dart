@@ -4,6 +4,8 @@ import 'core/supabase_client.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'features/auth/cubit/auth_cubit.dart';
 import 'features/auth/views/login_page.dart';
+import 'repositories/task_repository.dart';
+import 'features/tasks/cubit/task_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,8 +16,11 @@ void main() async {
   );
 
   runApp(
-    BlocProvider(
-    create: (_) => AuthCubit(),
+     MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => AuthCubit()),
+      BlocProvider(create: (_) => TaskCubit(TaskRepository())),
+    ],
     child: const MyApp(),
   ),
   );
