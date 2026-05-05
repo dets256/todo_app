@@ -19,6 +19,7 @@ class AuthCubit extends Cubit<AuthState> {
 
       emit(state.copyWith(status: AuthStatus.authenticated));
     } catch (e) {
+      print(e);
       emit(state.copyWith(
         status: AuthStatus.error,
         errorMessage: e.toString(),
@@ -37,6 +38,7 @@ class AuthCubit extends Cubit<AuthState> {
 
       emit(state.copyWith(status: AuthStatus.authenticated));
     } catch (e) {
+      print(e);
       emit(state.copyWith(
         status: AuthStatus.error,
         errorMessage: e.toString(),

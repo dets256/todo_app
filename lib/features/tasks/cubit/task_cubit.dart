@@ -21,4 +21,14 @@ class TaskCubit extends Cubit<TaskState> {
     await repository.createTask(task);
     await loadTasks();
   }
+
+  Future<void> deleteTask(String id) async {
+  await repository.deleteTask(id);
+  await loadTasks();
+  }
+
+  Future<void> toggleTask(Task task) async {
+    await repository.updateTaskStatus(task.id, !task.isDone);
+    await loadTasks();
+  }
 }

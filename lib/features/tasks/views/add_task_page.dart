@@ -3,6 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../models/task_model.dart';
 import '../cubit/task_cubit.dart';
 
+DateTime? selectedDate;
+
+
 class AddTaskPage extends StatefulWidget {
   const AddTaskPage({super.key});
 
@@ -15,7 +18,8 @@ class _AddTaskPageState extends State<AddTaskPage> {
   final descController = TextEditingController();
 
   String priority = 'low';
-  String category = 'general';
+  String category = 'work';
+  String icon = 'task';
 
   final formKey = GlobalKey<FormState>();
 
@@ -47,6 +51,63 @@ class _AddTaskPageState extends State<AddTaskPage> {
                 ],
                 onChanged: (v) => setState(() => priority = v!),
               ),
+
+              DropdownButtonFormField(
+                value: category,
+                items: const [
+                  DropdownMenuItem(value: 'work', child: Text('Work')),
+                  DropdownMenuItem(value: 'study', child: Text('Study')),
+                  DropdownMenuItem(value: 'home', child: Text('Home')),
+                ],
+                onChanged: (v) => setState(() => category = v!),
+              ),
+
+              DropdownButtonFormField(
+                value: icon,
+                items: const [
+                  DropdownMenuItem(value: 'task', child: Text('Task')),
+                  DropdownMenuItem(value: 'work', child: Text('Work')),
+                  DropdownMenuItem(value: 'study', child: Text('Study')),
+                ],
+                onChanged: (v) => setState(() => icon = v!),
+              ),
+
+              DropdownButtonFormField(
+                value: icon,
+                items: const [
+                  DropdownMenuItem(value: 'task', child: Text('Task')),
+                  DropdownMenuItem(value: 'work', child: Text('Work')),
+                  DropdownMenuItem(value: 'study', child: Text('Study')),
+                ],
+                onChanged: (v) => setState(() => icon = v!),
+              ),
+
+              Row(
+                children: [
+                  Text(
+                    selectedDate == null
+                        ? "No date"
+                        : selectedDate.toString().split(' ')[0],
+                  ),
+                  const Spacer(),
+                  TextButton(
+                    onPressed: () async {
+                      final picked = await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime(2020),
+                        lastDate: DateTime(2100),
+                      );
+
+                      if (picked != null) {
+                        setState(() => selectedDate = picked);
+                      }
+                    },
+                    child: const Text("Pick date"),
+                  )
+                ],
+              ),
+
               const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () {
@@ -55,11 +116,11 @@ class _AddTaskPageState extends State<AddTaskPage> {
                       id: '',
                       title: titleController.text,
                       description: descController.text,
-                      date: DateTime.now(),
+                      date: selectedDate,
                       isDone: false,
                       priority: priority,
                       category: category,
-                      icon: 'task',
+                      icon: icon,
                     );
 
                     context.read<TaskCubit>().addTask(task);

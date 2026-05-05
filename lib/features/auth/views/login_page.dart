@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:todo_app/features/tasks/views/tasks_page.dart';
 import '../cubit/auth_cubit.dart';
 import 'register_page.dart';
 
@@ -29,8 +30,11 @@ class _LoginPageState extends State<LoginPage> {
           }
 
           if (state.status == AuthStatus.authenticated) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text("Success login")),
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const TasksPage(),
+              ),
             );
           }
         },
