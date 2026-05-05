@@ -6,6 +6,7 @@ import 'features/auth/cubit/auth_cubit.dart';
 import 'features/auth/views/login_page.dart';
 import 'repositories/task_repository.dart';
 import 'features/tasks/cubit/task_cubit.dart';
+import 'features/tasks/views/tasks_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -36,7 +37,9 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: const LoginPage(),
+     home: Supabase.instance.client.auth.currentUser == null
+      ? const LoginPage()
+      : const TasksPage(),
     );
   }
 }
