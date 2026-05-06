@@ -7,16 +7,19 @@ class Task {
   final String priority;
   final String category;
   final String icon;
+  final String? image;
 
   Task({
     required this.id,
     required this.title,
     required this.description,
     this.date,
+    this.image,
     required this.isDone,
     required this.priority,
     required this.category,
     required this.icon,
+    
   });
 
   factory Task.fromJson(Map<String, dynamic> json) {
@@ -29,6 +32,7 @@ class Task {
       priority: json['priority'] ?? 'low',
       category: json['category'] ?? '',
       icon: json['icon'] ?? '',
+      image: json['image'],
     );
   }
 
@@ -42,6 +46,7 @@ class Task {
       'category': category,
       'icon': icon,
       'user_id': userId,
+      'image': image,
     };
   }
 }

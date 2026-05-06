@@ -5,6 +5,7 @@ import '../../../repositories/task_repository.dart';
 part 'task_state.dart';
 
 class TaskCubit extends Cubit<TaskState> {
+  
   final TaskRepository repository;
 
   TaskCubit(this.repository) : super(TaskState());
@@ -18,7 +19,7 @@ class TaskCubit extends Cubit<TaskState> {
   }
 
   Future<void> addTask(Task task) async {
-    await repository.createTask(task);
+    await repository.addTask(task);
     await loadTasks();
   }
 
@@ -31,4 +32,11 @@ class TaskCubit extends Cubit<TaskState> {
     await repository.updateTaskStatus(task.id, !task.isDone);
     await loadTasks();
   }
+
+  Future<void> updateTask(Task task) async {
+    await repository.updateTask(task);
+    await loadTasks();
+  }
+  
+
 }

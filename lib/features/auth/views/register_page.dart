@@ -18,7 +18,7 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Register")),
+      appBar: AppBar(title: const Text("Регистрация")),
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.authenticated) {
@@ -40,16 +40,16 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   TextFormField(
                     controller: emailController,
-                    decoration: const InputDecoration(labelText: "Email"),
+                    decoration: const InputDecoration(labelText: "Почта"),
                     validator: (value) =>
                         value!.isEmpty ? "Enter email" : null,
                   ),
                   TextFormField(
                     controller: passwordController,
-                    decoration: const InputDecoration(labelText: "Password"),
+                    decoration: const InputDecoration(labelText: "Пароль"),
                     obscureText: true,
                     validator: (value) =>
-                        value!.length < 6 ? "Min 6 chars" : null,
+                        value!.length < 6 ? "Mинимум 6 символов" : null,
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton(
@@ -65,7 +65,7 @@ class _RegisterPageState extends State<RegisterPage> {
                           },
                     child: state.status == AuthStatus.loading
                         ? const CircularProgressIndicator()
-                        : const Text("Register"),
+                        : const Text("Регистрация"),
                   ),
                 ],
               ),

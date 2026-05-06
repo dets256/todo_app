@@ -4,13 +4,20 @@ import '../models/task_model.dart';
 class TaskRepository {
   final supabase = Supabase.instance.client;
 
-  Future<void> createTask(Task task) async {
+  Future<void> addTask(Task task) async {
+  try {
     final user = supabase.auth.currentUser;
 
-    await supabase.from('tasks').insert(
-          task.toJson(user!.id),
-        );
+    final res = await supabase.from('tasks').insert(
+      task.toJson(user!.id),
+    );
+
+    print("SUCCESS INSERT: $res");
+  } catch (e) {
+    print("ERROR INSERT: $e");
+    rethrow;
   }
+}
 
   Future<List<Task>> getTasks() async {
     final user = supabase.auth.currentUser;
@@ -35,6 +42,21 @@ class TaskRepository {
           .from('tasks')
           .update({'is_done': isDone})
           .eq('id', id);
+    }
+
+    Future<void> updateTask(Task task) async {
+      await supabase
+          .from('tasks')
+          .update({
+            'title': task.title,
+            'description': task.description,
+            'date': task.date?.toIso8601String(),
+            'priority': task.priority,
+            'category': task.category,
+            'icon': task.icon,
+            'image': task.image,
+          })
+          .eq('id', task.id);
     }
 
 }

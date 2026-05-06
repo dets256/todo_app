@@ -12,6 +12,8 @@ import 'features/tasks/views/tasks_page.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await dotenv.load(fileName: ".env");
+
   await Supabase.initialize(
     url: dotenv.env['API_URL'] ?? '',
     anonKey: dotenv.env['API_KEY'] ?? '',

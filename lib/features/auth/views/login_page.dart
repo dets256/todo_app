@@ -20,7 +20,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Login")),
+      appBar: AppBar(title: const Text("Вход")),
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.error) {
@@ -47,16 +47,16 @@ class _LoginPageState extends State<LoginPage> {
                 children: [
                   TextFormField(
                     controller: emailController,
-                    decoration: const InputDecoration(labelText: "Email"),
+                    decoration: const InputDecoration(labelText: "Почта"),
                     validator: (value) =>
-                        value!.isEmpty ? "Enter email" : null,
+                        value!.isEmpty ? "Введите почту" : null,
                   ),
                   TextFormField(
                     controller: passwordController,
-                    decoration: const InputDecoration(labelText: "Password"),
+                    decoration: const InputDecoration(labelText: "Пароль"),
                     obscureText: true,
                     validator: (value) =>
-                        value!.length < 6 ? "Min 6 chars" : null,
+                        value!.length < 6 ? "Минимум 6 символов" : null,
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton(
@@ -72,7 +72,7 @@ class _LoginPageState extends State<LoginPage> {
                           },
                     child: state.status == AuthStatus.loading
                         ? const CircularProgressIndicator()
-                        : const Text("Login"),
+                        : const Text("Войти"),
                   ),
                   TextButton(
                     onPressed: () {
@@ -83,7 +83,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       );
                     },
-                    child: const Text("No account? Register"),
+                    child: const Text("Нет аккаунта? Зарегистрироваться"),
                   )
                 ],
               ),
