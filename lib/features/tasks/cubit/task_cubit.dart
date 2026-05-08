@@ -38,5 +38,8 @@ class TaskCubit extends Cubit<TaskState> {
     await loadTasks();
   }
   
+  void search(String query) {
+  emit(state.copyWith(searchQuery: query));
+}
 
 }
